@@ -1,0 +1,206 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap');
+
+:root {
+  color-scheme: only light;
+  --bg: #0d1015;
+  --panel: #131821;
+  --text-light: #f8fbff;
+  --text-muted: #b7c6d6;
+  --accent: #ff7d47;
+  --accent-2: #52f8d2;
+  --card: #1f2430;
+  --border: rgba(255, 255, 255, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  background: radial-gradient(circle at top right, rgba(82, 248, 210, 0.16), transparent 40%), var(--bg);
+  color: var(--text-light);
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+}
+
+.hero {
+  padding: 3rem clamp(1rem, 4vw, 3.5rem);
+  background: linear-gradient(120deg, rgba(255, 125, 71, 0.15), rgba(82, 248, 210, 0.12));
+  border-bottom: 1px solid var(--border);
+}
+
+.hero__content {
+  max-width: 720px;
+}
+
+a.eyebrow,
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.35em;
+  font-size: 0.8rem;
+  color: var(--accent-2);
+}
+
+.hero h1 {
+  font-size: clamp(2.75rem, 5vw, 3.75rem);
+  margin-bottom: 0.75rem;
+}
+
+.hero p {
+  line-height: 1.7;
+  color: var(--text-muted);
+}
+
+.hero__actions {
+  margin-top: 1.5rem;
+  display: flex;
+  gap: 1rem;
+}
+
+.btn {
+  padding: 0.85rem 1.5rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+  border: 1px solid transparent;
+  transition: transform 0.2s ease;
+}
+
+.btn.primary {
+  background: var(--accent);
+  color: #111;
+}
+
+.btn.ghost {
+  border-color: var(--border);
+  color: var(--text-light);
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.hero__nav {
+  margin-top: 2rem;
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.hero__nav a {
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+main {
+  padding: clamp(2rem, 3vw, 3rem);
+}
+
+.cuisine {
+  margin-bottom: 4rem;
+  border: 1px solid var(--border);
+  border-radius: 1.25rem;
+  padding: 2rem;
+  background: var(--panel);
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.35);
+}
+
+.cuisine header h2 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.cuisine header p {
+  margin-top: 0.25rem;
+  color: var(--text-muted);
+}
+
+.recipe-grid {
+  margin-top: 1.75rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.recipe-card {
+  background: #171b24;
+  border-radius: 1rem;
+  border: 1px solid var(--border);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.recipe-card h3 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.tag {
+  font-size: 0.9rem;
+  color: var(--accent-2);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+}
+
+.recipe-card ul,
+.recipe-card ol {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.recipe-card ol {
+  list-style-type: decimal;
+}
+
+.tips {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.tip-card {
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.tip-card h3 {
+  margin-top: 0;
+}
+
+.tip-card ul,
+.tip-card ol {
+  padding-left: 1.2rem;
+  color: var(--text-muted);
+}
+
+.site-footer {
+  padding: 2rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+}
+
+@media (max-width: 600px) {
+  .hero__actions {
+    flex-direction: column;
+  }
+
+  .hero__nav {
+    flex-direction: column;
+  }
+}
